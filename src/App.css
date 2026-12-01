@@ -63,6 +63,8 @@
   --transition-normal: 0.2s ease;
 }
 
+:root[data-theme-mode="light"] { --canvas-bg: #f7f8fa; --sidebar-bg: #ffffff; --surface-bg: #ffffff; --surface-subtle: #f2f4f7; --surface-muted: #eef1f4; --border-color: #d9dee5; --border-subtle: #e7ebef; --text-primary: #17212b; --text-secondary: #52606d; --text-muted: #6b7785; --text-light: #8a97a5; --shadow-card: 0 1px 3px rgba(15,23,42,.10); --shadow-hover: 0 5px 16px rgba(15,23,42,.12); }
+
 /* --------------------------------------------------------------------------
    2. GLOBAL RESET & BASE STYLES
    -------------------------------------------------------------------------- */
@@ -367,6 +369,7 @@ select {
 .theme-popover { position: absolute; z-index: 20; right: 0; top: calc(100% + 8px); width: 230px; padding: 14px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--surface-bg); box-shadow: 0 14px 30px rgba(0,0,0,.18); }
 .theme-popover p { margin: 5px 0 12px; font-size: .82rem; color: var(--text-muted); }
 .theme-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.theme-modes { display: flex; gap: 6px; margin: 0 0 12px; }.theme-modes button { flex: 1; padding: 6px; border: 1px solid var(--border-color); border-radius: 7px; background: transparent; color: var(--text-primary); cursor: pointer; }.theme-modes .selected { border-color: var(--user-accent, #22c55e); color: var(--user-accent, #22c55e); }
 .theme-option { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--border-color); border-radius: 8px; padding: 7px; background: transparent; color: var(--text-primary); cursor: pointer; }
 .theme-option.selected { border-color: var(--user-accent, #22c55e); box-shadow: 0 0 0 1px var(--user-accent, #22c55e); }
 .theme-option span { width: 13px; height: 13px; border-radius: 50%; }

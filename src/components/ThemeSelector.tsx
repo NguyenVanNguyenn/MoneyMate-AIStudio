@@ -11,6 +11,7 @@ const themes = [
 
 type ThemeId = (typeof themes)[number]["id"];
 const storageKey = "moneymate-theme";
+const modeKey = "moneymate-color-mode";
 
 function applyTheme(themeId: ThemeId) {
   const theme = themes.find((item) => item.id === themeId) ?? themes[0];
@@ -26,11 +27,14 @@ export default function ThemeSelector() {
     return themes.some((item) => item.id === saved) ? (saved as ThemeId) : "green";
   });
   const [open, setOpen] = useState(false);
+  const [mode, setMode] = useState<"dark" | "light">(() => localStorage.getItem(modeKey) === "light" ? "light" : "dark");
 
   useEffect(() => {
     applyTheme(theme);
     localStorage.setItem(storageKey, theme);
   }, [theme]);
+
+  useEffect(() => { document.documentElement.dataset.themeMode = mode; localStorage.setItem(modeKey, mode); }, [mode]);
 
   return (
     <div className="theme-selector">
@@ -42,6 +46,7 @@ export default function ThemeSelector() {
         <div className="theme-popover" role="dialog" aria-label="Chọn màu giao diện">
           <strong>Màu chủ đạo</strong>
           <p>Chọn màu bạn thấy dễ chịu nhất.</p>
+          <div className="theme-modes"><button type="button" className={mode === "dark" ? "selected" : ""} onClick={() => setMode("dark")}>Tối</button><button type="button" className={mode === "light" ? "selected" : ""} onClick={() => setMode("light")}>Sáng</button></div>
           <div className="theme-options">
             {themes.map((item) => (
               <button key={item.id} type="button" className={`theme-option ${theme === item.id ? "selected" : ""}`} onClick={() => { setTheme(item.id); setOpen(false); }}>
