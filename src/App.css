@@ -362,6 +362,15 @@ select {
   gap: 12px;
 }
 
+.theme-selector { position: relative; }
+.theme-trigger { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--surface-bg); color: var(--text-primary); padding: 9px 12px; cursor: pointer; }
+.theme-popover { position: absolute; z-index: 20; right: 0; top: calc(100% + 8px); width: 230px; padding: 14px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--surface-bg); box-shadow: 0 14px 30px rgba(0,0,0,.18); }
+.theme-popover p { margin: 5px 0 12px; font-size: .82rem; color: var(--text-muted); }
+.theme-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.theme-option { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--border-color); border-radius: 8px; padding: 7px; background: transparent; color: var(--text-primary); cursor: pointer; }
+.theme-option.selected { border-color: var(--user-accent, #22c55e); box-shadow: 0 0 0 1px var(--user-accent, #22c55e); }
+.theme-option span { width: 13px; height: 13px; border-radius: 50%; }
+
 .today {
   color: var(--text-secondary);
   font-size: 13px;

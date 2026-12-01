@@ -22,9 +22,11 @@ import FinanceChart, {
   type Transaction,
 } from "./components/FinanceChart";
 import SavingsGoals from "./components/SavingsGoals";
+import ThemeSelector from "./components/ThemeSelector";
 
-const API = "/api/transactions";
-const BUDGET_API = "/api/budgets";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "/api";
+const API = `${API_BASE_URL}/transactions`;
+const BUDGET_API = `${API_BASE_URL}/budgets`;
 
 type BudgetSummary = {
   hasBudget: boolean;
@@ -606,6 +608,7 @@ function App() {
           </div>
 
           <div className="topbar-right">
+            <ThemeSelector />
             <div className="today">
               {formatDateVN(getLocalDate())}
             </div>

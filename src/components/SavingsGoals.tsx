@@ -16,7 +16,7 @@ type GoalForm = {
   targetDate: string;
 };
 
-const API = "/api/savingsgoals";
+const API = `${import.meta.env.VITE_API_BASE_URL ?? "/api"}/savingsgoals`;
 const emptyForm: GoalForm = {
   name: "",
   targetAmount: "",
