@@ -101,5 +101,18 @@
 
 ---
 
+## Chạy thử API .NET
+
+Đặt `ConnectionStrings__DefaultConnection` trỏ đến SQL Server thử nghiệm,
+chạy `dotnet ef database update --project MoneyMate.Api` với công cụ EF Core 10,
+rồi chạy `dotnet run --project MoneyMate.Api --launch-profile http`.
+Đặt `VITE_API_BASE_URL=http://localhost:5141/api` trong `.env.local` và khởi
+động lại frontend. CORS mặc định cho phép `http://localhost:3000`; có thể
+đặt origin khác qua `Cors__AllowedOrigins__0`.
+
+API tài chính chỉ bật trong Development, dành cho dữ liệu giả lập, trong
+khi đang bổ sung xác thực và quyền sở hữu. Ngoài Development chỉ có
+`/health/live`. Frontend mặc định vẫn dùng Express demo.
+
 ## 📄 License
 Dự án được phát triển cho mục đích học tập, nghiên cứu và quản lý tài chính cá nhân.
